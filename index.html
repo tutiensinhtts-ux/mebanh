@@ -114,7 +114,7 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
 .hv .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:15px;color:#f3dcbc}
 .hv .facts b{color:#fff;display:block;font-size:20px;font-family:"Playfair Display",serif}
 .spot{justify-self:end;align-self:center;margin-right:56px;width:390px;background:#fffaf2;color:var(--ink);border-radius:30px;padding:14px;box-shadow:0 30px 60px -20px #000c;animation:float 6s ease-in-out infinite}
-.spot img{border-radius:22px;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;width:100%;height:auto;transition:transform .6s}
+.spot img{border-radius:22px;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;width:100%;height:auto;transition:transform .6s}
 .spot:hover img{transform:scale(1.03)}
 .spot div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6px 4px}
 .spot span{min-width:0}
@@ -141,7 +141,7 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
       <div class="facts"><span><b>7:00 – 22:00</b>mỗi ngày</span><span><b>~30 phút</b>giao tận nơi</span><span><b>Ngồi lại</b>hoặc mang đi</span></div>
     </div>
     <aside class="spot" aria-label="Món signature">
-      <img src="img/banh-kem-dau-socola.jpg" alt="Bánh kem dâu socola, món signature của Mê Bánh" width="900" height="900">
+      <img src="img/kem-dau-socola-bia.jpg" alt="Lát bánh kem dâu socola với kem tươi và dâu tây, món signature của Mê Bánh" width="900" height="900" fetchpriority="high">
       <div><span><small>SIGNATURE</small><b>Kem dâu socola</b></span><button class="btn hot add" data-add="k1">45.000₫ +</button></div>
     </aside>
   </div>
@@ -590,7 +590,8 @@ footer a:hover{color:var(--gold)}
 .float a:hover{transform:scale(1.08)}
 .fmap{position:relative;background:#fff!important;box-shadow:0 10px 24px -6px #0006,0 0 0 2px #fff}
 .fmap svg{width:28px!important;height:28px!important}
-.fmap span{position:absolute;right:64px;top:50%;transform:translateY(-50%);background:#fff;color:var(--brown);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px -6px #0005;pointer-events:none}
+.fmap span{position:absolute;right:64px;top:50%;transform:translateY(-50%);background:#fff;color:var(--brown);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px -6px #0005;pointer-events:none;opacity:0;transition:opacity .2s}
+.fmap:hover span,.fmap:focus-visible span{opacity:1}
 .mmap{display:none}
 @media(max-width:700px){.mmap{display:inline-flex;align-items:center;gap:8px;position:fixed;right:12px;bottom:calc(128px + env(safe-area-inset-bottom,0px));z-index:50;background:#fff;color:var(--brown);font:700 13px "Be Vietnam Pro",sans-serif;text-decoration:none;padding:8px 14px 8px 10px;border-radius:999px;box-shadow:0 10px 24px -8px #2a1105aa,0 0 0 1px #ead8bb}.mmap svg{width:22px;height:22px}}
 .fz{background:#0068ff}.fm{background:linear-gradient(135deg,#00b2ff,#a033ff)}.fc{background:#2f7d4f;animation:ring 2.4s infinite}
