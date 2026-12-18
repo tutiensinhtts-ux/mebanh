@@ -1,0 +1,13 @@
+{
+  // Máy chủ nhận đơn Mê Bánh – tự triển khai từ GitHub (thư mục worker/)
+  "name": "mebanh-order",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mebanh.vn/api/*", "zone_name": "mebanh.vn" },
+    { "pattern": "www.mebanh.vn/api/*", "zone_name": "mebanh.vn" }
+  ],
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
