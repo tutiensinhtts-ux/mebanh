@@ -99,32 +99,32 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
 </div></header>
 
 <style>
-.hv{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#2a1105 url(vid/hero-d.jpg) center/cover;color:#fff;isolation:isolate}
+.hv{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#2a1105 url(vid/hero-d.jpg) center/cover;color:#fff;isolation:isolate}
 .hv video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);will-change:transform}
 .hv::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;background:linear-gradient(180deg,#2a1105b3 0%,#2a110533 28%,#2a110540 55%,#2a1105f0 100%),radial-gradient(80% 70% at 10% 90%,#2a1105cc 0,#2a110500 70%)}
-.hv .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end;padding:110px max(5vw,16px) clamp(36px,6vh,72px)}
+.hv .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(96px,12vh,130px) max(5vw,16px) clamp(56px,8vh,96px)}
 .hv .pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff1f;border:1px solid #ffffff40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:18px}
 .hv .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .hv .script{display:block;font-size:clamp(60px,8.4vw,118px);line-height:.85;color:var(--gold);text-shadow:0 8px 40px #e27a2366}
-.hv h1{font:700 clamp(30px,3.9vw,54px)/1.06 "Playfair Display",Georgia,serif;color:#fff;margin:6px 0 14px;max-width:18ch;text-shadow:0 4px 30px #0006}
+.hv h1{font:700 clamp(30px,3.9vw,54px)/1.06 "Playfair Display",Georgia,serif;color:#fff;margin:6px 0 14px;max-width:21ch;text-wrap:balance;text-shadow:0 4px 30px #0006}
 .hv .lead{color:#f7e6cc;font-size:clamp(16px,1.3vw,18px);max-width:54ch;margin:0 0 24px}
 .hv .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn.glass{background:#ffffff1a;border-color:#ffffffb3;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn.glass svg{width:18px;height:18px;fill:currentColor}
 .hv .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:15px;color:#f3dcbc}
 .hv .facts b{color:#fff;display:block;font-size:20px;font-family:"Playfair Display",serif}
-.spot{justify-self:end;margin-right:64px;width:min(300px,100%);background:#fffaf2;color:var(--ink);border-radius:26px;padding:12px;box-shadow:0 30px 60px -20px #000c;animation:float 6s ease-in-out infinite}
+.spot{justify-self:end;align-self:center;margin-right:64px;width:min(300px,100%);background:#fffaf2;color:var(--ink);border-radius:26px;padding:12px;box-shadow:0 30px 60px -20px #000c;animation:float 6s ease-in-out infinite}
 .spot img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
 .spot div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 6px 4px}
 .spot small{display:block;color:var(--orange);font-weight:800;font-size:12px;letter-spacing:.04em}
-.spot b{display:block;font:700 19px/1.2 "Playfair Display",serif;color:var(--brown)}
+.spot b{display:block;font:700 19px/1.2 "Playfair Display",serif;color:var(--brown);white-space:nowrap}
 .spot span{font-weight:800;color:var(--brown)}
 @keyframes float{50%{transform:translateY(-12px)}}
 .cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:26px;height:42px;border:2px solid #ffffff99;border-radius:14px}
 .cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
 @keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 @media(max-width:880px){.hv .wrap{grid-template-columns:1fr}.spot{display:none}.cue{display:none}}
-@media(max-width:700px){.hv{background-image:url(vid/hero-m.jpg)}.hv .wrap{padding-bottom:104px}.hv .cta .btn{flex:1;padding:0 16px}.hv .facts{gap:8px 18px;font-size:13px}.hv .facts b{font-size:17px}}
+@media(max-width:700px){.hv{background-image:url(vid/hero-m.jpg);align-items:flex-end}.hv .wrap{padding-bottom:104px}.hv .cta .btn{flex:1;padding:0 16px}.hv .facts{gap:8px 18px;font-size:13px}.hv .facts b{font-size:17px}}
 </style>
 <section class="hv" id="top">
   <video id="px" autoplay muted loop playsinline preload="metadata" poster="vid/hero-d.jpg" data-d="vid/hero-d.mp4" data-m="vid/hero-m.mp4" aria-hidden="true"></video>
@@ -132,14 +132,14 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
     <div class="rv">
       <span class="pill"><i></i>Chính thức mở cửa · 148 Diên Hồng</span>
       <span class="script">Mê Bánh</span>
-      <h1>Bánh thơm từ lò, cà phê chỉn chu giữa lòng Quy Nhơn</h1>
+      <h1>Bánh thơm từ lò, cà phê chỉn chu giữa lòng Quy&nbsp;Nhơn</h1>
       <p class="lead">Bánh làm trước một ngày, nướng mới từ 5 giờ sáng và bày trên những chiếc đĩa gốm gần như không cái nào giống cái nào.</p>
       <div class="cta"><a class="btn hot" href="#menu">Đặt bánh ngay</a><a class="btn glass" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Xem video</a></div>
       <div class="facts"><span><b>7:00 – 22:00</b>mỗi ngày</span><span><b>~30 phút</b>giao tận nơi</span><span><b>Ngồi lại</b>hoặc mang đi</span></div>
     </div>
     <aside class="spot" aria-label="Món signature">
       <img src="img/banh-kem-dau-socola.jpg" alt="Bánh kem dâu socola, món signature của Mê Bánh" width="900" height="900">
-      <div><span><small>SIGNATURE</small><b>Kem dâu socola</b></span><button class="btn hot add" data-add="k1" style="min-height:44px;padding:0 16px">45.000₫ +</button></div>
+      <div><span><small>SIGNATURE</small><b>Kem dâu socola</b></span><button class="btn hot add" data-add="k1" style="min-height:44px;padding:0 16px;white-space:nowrap;flex:none">45.000₫ +</button></div>
     </aside>
   </div>
   <span class="cue" aria-hidden="true"></span>
