@@ -443,7 +443,7 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
     <div class="how rv">
       <div><i>1</i><b>Chọn món</b><p>Thêm bánh, nước hoặc combo vào giỏ.</p></div>
       <div><i>2</i><b>Điền thông tin</b><p>Tên, số điện thoại, địa chỉ hoặc lấy tại quán.</p></div>
-      <div><i>3</i><b>Gửi đơn</b><p>Đơn soạn sẵn, gửi Mê qua Zalo / Messenger.</p></div>
+      <div><i>3</i><b>Gửi đơn</b><p>Bấm đặt hàng – đơn tới thẳng bếp Mê ngay lập tức.</p></div>
       <div><i>4</i><b>Nhận bánh</b><p>Mê gọi xác nhận, giao khoảng 30 phút.</p></div>
     </div>
     <div class="policy">
@@ -634,6 +634,19 @@ footer a:hover{color:var(--gold)}
 .seg label:has(input:checked){border-color:var(--orange);background:#fdf0e2}
 .seg input{accent-color:var(--orange);min-height:0;width:auto}
 .err{color:#b4471c;font-size:14px;min-height:1em}
+.addr{display:grid;gap:12px;background:var(--cream);border-radius:16px;padding:12px}
+.addr small{font-weight:500;color:var(--soft)}
+.loc{min-height:46px;width:100%;justify-content:center;background:var(--white)}
+.loc svg{width:20px;height:20px;fill:#ea4335}
+.loc.got{border-color:#2f7d4f;color:#2f7d4f}.loc.got svg{fill:#2f7d4f}
+.hint{margin:-4px 0 0;font-size:13px;color:var(--soft)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.okbig{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:#e4f4e8;border-radius:18px;padding:16px;color:#1f5f39}
+.okbig .tick{width:56px;height:56px;border-radius:50%;background:#2f7d4f;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;animation:pop .4s}
+.okbig b{font:700 22px/1.2 "Playfair Display",serif;color:#1f5f39}
+.okbig p{margin:6px 0 12px;color:#2c5a3d;font-size:15px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.1)}}
+#coSubmit[disabled]{opacity:.7;cursor:wait}
 @media(max-width:600px){#coDone .btns .btn{flex:1 1 100%}}
 textarea.out{width:100%;min-height:260px;border:0;resize:none;font:15px/1.6 "Be Vietnam Pro",sans-serif;color:var(--ink)}
 body.lock{overflow:hidden}
@@ -695,13 +708,21 @@ body.lock{overflow:hidden}
     <div class="seg"><label><input type="radio" name="mode" id="mDel" value="giao" checked> Giao tận nơi</label><label><input type="radio" name="mode" id="mPick" value="lay"> Lấy tại quán</label></div>
     <label>Họ tên<input id="coName" name="coName" autocomplete="name"></label>
     <label>Số điện thoại<input id="coPhone" name="coPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>
-    <label id="addrWrap">Địa chỉ giao (trong ~3 km quanh Diên Hồng)<input id="coAddr" name="coAddr" autocomplete="street-address" placeholder="Số nhà, đường, phường"></label>
+    <div id="addrWrap" class="addr">
+      <label>Địa chỉ giao (trong ~3 km quanh Diên Hồng)<input id="coAddr" name="coAddr" autocomplete="street-address" placeholder="Số nhà, tên đường, phường"></label>
+      <label>Mốc dễ tìm cho tài xế <small>(không bắt buộc)</small><input id="coLand" name="coLand" placeholder="Hẻm/kiệt số mấy, cổng màu gì, tầng mấy…"></label>
+      <button type="button" class="btn ghost loc" id="coLoc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="coLocT">Gửi vị trí hiện tại của tôi</span></button>
+      <p class="hint" id="coLocMsg">Giúp tài xế Grab / Xanh SM tìm đúng nhà nhanh hơn.</p>
+    </div>
+    <input id="coWeb" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Thời gian nhận<select id="coTime" name="coTime"></select></label>
     <label>Thanh toán<select id="coPay" name="coPay"><option>Tiền mặt khi nhận</option><option>Chuyển khoản</option></select></label>
     <label>Ghi chú<textarea id="coNote" name="coNote" placeholder="Ít đá, thêm túi giấy, viết chữ lên bánh…"></textarea></label>
     <div class="err" id="coErr" role="alert"></div>
-    <button class="btn hot" type="submit">Soạn đơn hàng</button>
+    <button class="btn hot" type="submit" id="coSubmit">Đặt hàng</button>
     <div id="coDone" hidden style="display:grid;gap:10px">
+      <div class="okbig" id="coOk" hidden><span class="tick">✓</span><div><b id="coOkT">Mê đã nhận đơn!</b><p id="coOkP"></p><div class="btns"><a class="btn ghost" href="tel:0363099993">Gọi 036 309 9993</a><a class="btn ghost" href="https://zalo.me/0363099993" target="_blank" rel="noopener">Nhắn Zalo</a><button type="button" class="btn" id="coAgain">Xong</button></div></div></div>
+      <div id="coManual" style="display:grid;gap:10px">
       <p class="ok-msg" id="coMsg">Đơn đã soạn xong! Chọn một cách gửi cho Mê bên dưới.</p>
       <textarea class="out show" id="coOut" readonly aria-label="Nội dung đơn hàng"></textarea>
       <div class="btns">
@@ -711,6 +732,7 @@ body.lock{overflow:hidden}
         <button type="button" class="btn ghost" id="coCopy">Sao chép đơn</button>
       </div>
       <p class="note" style="margin:0">Messenger và SMS điền sẵn nội dung đơn. Với Zalo, đơn được sao chép tự động – bạn chỉ cần dán vào khung chat. Hoặc gọi <a href="tel:0363099993">036 309 9993</a>. Đơn được xác nhận khi Mê gọi lại.</p>
+      </div>
     </div>
   </form>
 </div>
@@ -812,17 +834,36 @@ function fillTimes(){const {h,m}=vnNow();const start=h*60+m+CFG.etaMin;const opt
  for(let t=Math.ceil((start+15)/30)*30;t<CFG.close*60&&opts.length<14;t+=30)if(t>=CFG.open*60)opts.push([hhmm(t),`Hôm nay ${hhmm(t)}`]);
  for(let x=CFG.open*60;x<=11*60;x+=60)opts.push(['Mai '+hhmm(x),`Ngày mai ${hhmm(x)}`]);
  $('coTime').innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');}
-$('toCheckout').onclick=()=>{if(!Object.keys(cart).length)return;fillTimes();$('coDone').hidden=true;$('coErr').textContent='';$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('modal').classList.add('on');$('ov').classList.add('on');document.body.classList.add('lock');$('modal').querySelector('.mbox').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('coName').focus({preventScroll:true});};
+$('toCheckout').onclick=()=>{if(!Object.keys(cart).length)return;fillTimes();$('coDone').hidden=true;$('coOk').hidden=true;$('coManual').hidden=false;$('coSubmit').hidden=false;$('coErr').textContent='';$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('modal').classList.add('on');$('ov').classList.add('on');document.body.classList.add('lock');$('modal').querySelector('.mbox').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('coName').focus({preventScroll:true});};
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
 $('closeCo').onclick=closeModal;
 const syncMode=()=>{$('addrWrap').hidden=mode()==='lay';drawCart();};$('mDel').onchange=syncMode;$('mPick').onchange=syncMode;
-let orderText='';
+let orderText='',loc=null;
+const SHOPLL=[13.7689641,109.2205428];
+const distKm=(a,b,c,d)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*6371*Math.asin(Math.sqrt(h))*1.3;};
+$('coLoc').onclick=()=>{const b=$('coLoc'),m=$('coLocMsg');if(!navigator.geolocation){m.textContent='Máy bạn không hỗ trợ lấy vị trí – nhập địa chỉ kỹ giúp Mê nhé.';return;}
+ $('coLocT').textContent='Đang lấy vị trí…';
+ navigator.geolocation.getCurrentPosition(p=>{loc={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};const km=distKm(SHOPLL[0],SHOPLL[1],loc.lat,loc.lng);b.classList.add('got');$('coLocT').textContent='Đã gửi vị trí ✓';m.textContent=`Cách quán khoảng ${km.toFixed(1)} km${km>5?' – hơi xa, Mê sẽ báo phí giao khi gọi xác nhận.':'.'}`;},
+  ()=>{$('coLocT').textContent='Gửi vị trí hiện tại của tôi';m.textContent='Chưa lấy được vị trí (có thể bạn chưa cho phép). Không sao – nhập địa chỉ kỹ giúp Mê nhé.';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});};
+const API=/(^|\.)mebanh\.vn$/.test(location.hostname)?'/api/order':'https://mebanh.vn/api/order';
+async function sendOrder(payload){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:ac.signal});const j=await r.json().catch(()=>({}));return {ok:r.ok&&j.ok,error:j.error};}catch(e){return {ok:false,error:'network'};}finally{clearTimeout(tm);}}
+$('coAgain').onclick=()=>closeModal();
 $('coForm').addEventListener('submit',e=>{e.preventDefault();const name=$('coName').value.trim(),phone=$('coPhone').value.replace(/\s/g,''),addr=$('coAddr').value.trim();
  const er=!name?'Bạn nhập giúp Mê họ tên nhé.':!/^(\+?84|0)\d{9}$/.test(phone)?'Số điện thoại chưa đúng (10 số, bắt đầu bằng 0).':mode()==='giao'&&addr.length<6?'Bạn nhập địa chỉ giao giúp Mê nhé.':!Object.keys(cart).length?'Giỏ hàng đang trống.':'';
  $('coErr').textContent=er;if(er)return;
  const t=totals(),code='MB'+Date.now().toString().slice(-6);
  orderText=[`ĐƠN HÀNG ${code} – MÊ BÁNH`,...Object.entries(cart).map(([id,q])=>`• ${find(id).n} x${q} = ${vnd(find(id).p*q)}`),`Tạm tính: ${vnd(t.sub)}`,`Phí giao: ${t.ship?vnd(t.ship):'Miễn phí'}`,`TỔNG: ${vnd(t.tot)}`,'—',`Khách: ${name} – ${phone}`,mode()==='giao'?`Giao tới: ${addr}`:'Lấy tại quán 148 Diên Hồng',`Thời gian: ${$('coTime').selectedOptions[0].text}`,`Thanh toán: ${$('coPay').value}`,$('coNote').value.trim()?`Ghi chú: ${$('coNote').value.trim()}`:''].filter(Boolean).join('\n');
- $('coOut').value=orderText;$('coDone').hidden=false;const enc=encodeURIComponent(orderText);$('coMess').href='https://m.me/61597556008355?text='+enc;$('coSms').href='sms:0363099993?&body='+enc;$('coMsg').textContent='Đơn '+code+' đã soạn xong! Chọn một cách gửi cho Mê bên dưới.';$('coDone').scrollIntoView({block:'start',behavior:'smooth'});});
+ $('coOut').value=orderText;const enc=encodeURIComponent(orderText);$('coMess').href='https://m.me/61597556008355?text='+enc;$('coSms').href='sms:0363099993?&body='+enc;
+ const land=$('coLand').value.trim(),giao=mode()==='giao';
+ if(giao&&land)orderText=orderText.replace(`Giao tới: ${addr}`,`Giao tới: ${addr}\nMốc: ${land}`);
+ if(giao&&loc)orderText=orderText.replace(`Giao tới: ${addr}`,`Giao tới: ${addr}\nVị trí: https://maps.google.com/?q=${loc.lat},${loc.lng}`);
+ $('coOut').value=orderText;
+ const payload={code,name,phone,mode:mode(),address:giao?addr:'',landmark:giao?land:'',lat:giao&&loc?loc.lat:null,lng:giao&&loc?loc.lng:null,time:$('coTime').selectedOptions[0].text,pay:$('coPay').value,note:$('coNote').value.trim(),ship:t.ship,items:Object.entries(cart).map(([id,q])=>({n:find(id).n,q,p:find(id).p})),website:$('coWeb').value};
+ const btn=$('coSubmit');btn.disabled=true;btn.textContent='Đang gửi đơn cho Mê…';
+ sendOrder(payload).then(res=>{btn.disabled=false;btn.textContent='Đặt hàng';$('coDone').hidden=false;
+  if(res.ok){$('coOk').hidden=false;$('coManual').hidden=true;btn.hidden=true;$('coOkT').textContent=`Mê đã nhận đơn ${code}!`;$('coOkP').textContent=`Nhân viên sẽ gọi số ${phone} trong ít phút để xác nhận${giao?' và đặt xe giao cho bạn':''}. Tổng tạm tính ${vnd(t.tot)}.`;cart={};drawCart();loc=null;$('coLoc').classList.remove('got');$('coLocT').textContent='Gửi vị trí hiện tại của tôi';}
+  else{$('coOk').hidden=true;$('coManual').hidden=false;$('coMsg').textContent=res.error==='too_fast'?'Bạn vừa gửi một đơn – đợi chút rồi thử lại, hoặc gửi đơn qua Zalo/Messenger bên dưới nhé.':`Đơn ${code} đã soạn xong nhưng chưa gửi tự động được. Bạn gửi cho Mê qua một cách bên dưới nhé.`;}
+  $('coDone').scrollIntoView({block:'start',behavior:'smooth'});});});
 // Sao chép chắc chắn: thử execCommand trên ô văn bản trước (chạy cả trong khung nhúng), rồi tới Clipboard API
 const copy=(txt,btn,box)=>{let ok=false;const ta=box||Object.assign(document.createElement('textarea'),{value:txt});if(!box){ta.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(ta);}
  try{ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');}catch(e){}
